@@ -10,16 +10,17 @@ A single-page web app for converting between currencies and exploring recent exc
 
 ## Technologies
 
-- **React 17** + **TypeScript** (Context API with a reducer for shared state)
-- **React Router 6** – client-side routing (`/convert`, `/chart`)
+- **React 19** + **TypeScript** (Context API with a reducer for shared state)
+- **React Router 7** – client-side routing (`/convert`, `/chart`)
 - **Recharts** – bar and area charts
-- **react-select**, **react-popper** – currency dropdowns and popovers
-- **react-currency-flags**, **currency-symbol-map** – flags and symbols
+- **react-select** – currency dropdowns
+- **Floating UI** – popover positioning and dismissal
+- **react-currency-flags** – flags
 - **html-to-image** – chart PNG export
 - **Axios** – HTTP client for the [Alpha Vantage](https://www.alphavantage.co/) API (`CURRENCY_EXCHANGE_RATE`, `FX_DAILY`)
-- **Sass (SCSS)** – styling, with responsive styles
-- **Webpack 5**, **Babel**, **ts-loader**, **SVGR** – build tooling
-- **ESLint** (`@typescript-eslint`) – linting
+- **Sass (Dart Sass, SCSS)** – styling, with responsive styles
+- **Webpack 5**, **Babel** (TypeScript + automatic JSX runtime), **SVGR** – build tooling
+- **ESLint 10** (flat config, `typescript-eslint`, `@eslint-react`, `react-hooks`) – linting
 
 ## Getting started
 
@@ -39,4 +40,12 @@ A single-page web app for converting between currencies and exploring recent exc
    npm start
    ```
 
-   To create a production bundle, run `npm run webpack`.
+   Other scripts:
+
+   ```bash
+   npm run build      # production bundle
+   npm run typecheck  # TypeScript 7 type-check
+   npm run lint       # ESLint
+   ```
+
+   > `typescript` is pinned to 6.x because `typescript-eslint` still needs the TypeScript JS API, which 7.x doesn't ship. TypeScript 7 is installed as `@typescript/native` and runs `typecheck`. Once `typescript-eslint` supports 7, the two can be merged.

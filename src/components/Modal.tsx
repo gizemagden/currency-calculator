@@ -1,10 +1,10 @@
-import React, { FC, useMemo } from 'react';
+import { type FC, type PropsWithChildren, useMemo } from 'react';
 import { useNavigate, useLocation } from "react-router-dom";
-import { TabTypeTypeEvent } from '../types/components';
+import type { TabTypeTypeEvent } from '../types/components';
 
 import "../styles/modal.scss";
 
-const Modal: FC = ({ children }) => {
+const Modal: FC<PropsWithChildren> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const mode = useMemo(() => location.pathname, [location]);

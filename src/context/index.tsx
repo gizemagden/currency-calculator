@@ -1,7 +1,7 @@
-import React, { createContext, useContext, useReducer, FC } from "react";
+import { createContext, use, useReducer, type FC, type PropsWithChildren } from "react";
 import { SettingsReducer } from "./reducer";
 // import { getURLParameter } from "../utils"; We could init config via URL parameters...
-import { configType } from '../types/context';
+import type { configType } from '../types/context';
 
 const initialConfig: configType = {
   settings: {
@@ -12,14 +12,14 @@ const initialConfig: configType = {
 };
 
 const SettingsContext = createContext<configType>(initialConfig);
-export const useSettingsContext = () => useContext(SettingsContext);
-export const SettingsContextProvider: FC = ({ children }) => {
+export const useSettingsContext = () => use(SettingsContext);
+export const SettingsContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [state, dispatch] = useReducer(SettingsReducer, initialConfig);
 
   return (
     // @ts-ignore
-    <SettingsContext.Provider value={{ state, dispatch }}>
+    <SettingsContext value={{ state, dispatch }}>
       {children}
-    </SettingsContext.Provider>
+    </SettingsContext>
   );
 };

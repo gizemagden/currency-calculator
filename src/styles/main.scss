@@ -1,6 +1,6 @@
-@import "header.scss";
-@import "convert.scss";
-@import "responsive.scss";
+@use "header.scss";
+@use "convert.scss";
+@use "responsive.scss";
 *,
 *::before,
 *::after {

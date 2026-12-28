@@ -1,6 +1,21 @@
-import React, { useState, useEffect, useRef } from "react";
-import { usePopper } from "react-popper";
+import { useState } from "react";
+import {
+  autoUpdate,
+  offset,
+  useDismiss,
+  useFloating,
+  useInteractions,
+  type Placement,
+} from "@floating-ui/react";
 import "../styles/popover.scss";
+
+type PopoverProps = {
+  ButtonRenderer: React.ElementType;
+  ButtonContentProps?: Record<string, unknown>;
+  PopoverContentRenderer: React.ElementType;
+  PopoverContentProps?: Record<string, unknown>;
+  placement?: Placement;
+};
 
 const Popover = ({
   ButtonRenderer,
@@ -8,58 +23,31 @@ const Popover = ({
   PopoverContentRenderer,
   PopoverContentProps,
   placement = 'bottom-start',
-}: any) => {
-  const [visible, setVisibility] = useState(false);
+}: PopoverProps) => {
+  const [open, setOpen] = useState(false);
 
-  const referenceRef = useRef(null);
-  const popperRef = useRef(null);
+  const { refs: { setReference, setFloating }, floatingStyles, context } = useFloating({
+    open,
+    onOpenChange: setOpen,
+    placement,
+    middleware: [offset(10)],
+    whileElementsMounted: autoUpdate,
+  });
 
-  const { styles, attributes } = usePopper(
-    referenceRef.current,
-    popperRef.current,
-    {
-      placement,
-      modifiers: [
-        {
-          name: "offset",
-          enabled: true,
-          options: {
-            offset: [0, 10]
-          }
-        }
-      ]
-    }
-  );
-  useEffect(() => {
-    document.addEventListener("mousedown", handleDocumentClick);
-    return () => {
-      document.removeEventListener("mousedown", handleDocumentClick);
-    };
-  }, []);
-
-  function handleDocumentClick(event: any) {
-    // @ts-ignore
-    if (referenceRef?.current.contains(event.target) || popperRef?.current.contains(event.target)) {
-      return;
-    }
-    setVisibility(false);
-  }
-  function handleDropdownClick() {
-    setVisibility(!visible);
-  }
+  // Closes the popover on outside click or Escape.
+  const dismiss = useDismiss(context);
+  const { getFloatingProps } = useInteractions([dismiss]);
 
   return (
     <>
       <ButtonRenderer
-        ref={referenceRef}
-        onClick={handleDropdownClick}
+        ref={setReference}
+        onClick={() => setOpen((isOpen) => !isOpen)}
         {...ButtonContentProps}
       />
-      <div ref={popperRef} style={styles.popper} {...attributes.popper}>
-        <div className={`popoverContainer ${visible ? 'visible' : ''}`} style={styles.offset}>
-          <PopoverContentRenderer
-            {...PopoverContentProps}
-          />
+      <div ref={setFloating} style={{ ...floatingStyles, zIndex: 1 }} {...getFloatingProps()}>
+        <div className={`popoverContainer ${open ? 'visible' : ''}`}>
+          <PopoverContentRenderer {...PopoverContentProps} />
         </div>
       </div>
     </>

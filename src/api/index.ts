@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { convertCurrencyProps, dailyRateProps } from '../types/api';
+import type { convertCurrencyProps, dailyRateProps } from '../types/api';
 import Config from './config.json';
 
 const { apiKey }= Config;

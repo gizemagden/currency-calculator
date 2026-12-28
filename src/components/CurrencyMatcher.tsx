@@ -1,7 +1,6 @@
-import React from "react";
 import CurrencyDropdown from "./CurrencyDropdown";
 import Arrows from "../assets/arrows.svg";
-import { valuePropType } from '../types';
+import type { valuePropType } from '../types';
 
 import { useSettingsContext } from '../context';
 import { updateSettings } from '../context/ActionCreators';

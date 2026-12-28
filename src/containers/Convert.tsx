@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 
 import { useSettingsContext } from '../context';
 import { updateSettings } from '../context/ActionCreators';
@@ -12,14 +12,17 @@ const Convert = () => {
   // @ts-ignore
   const { state, dispatch } = useSettingsContext();
   const { settings: { baseCurrency, targetCurrency, amount } } = state;
-  const [result, setResult] = useState<number | null>(null);
+  // The result is stored with the inputs it was computed for, so it is hidden as soon as they change.
+  const [conversion, setConversion] = useState<{ value: number, baseCurrency: string, targetCurrency: string, amount: string } | null>(null);
+  const result = conversion
+    && conversion.baseCurrency === baseCurrency
+    && conversion.targetCurrency === targetCurrency
+    && conversion.amount === amount
+    ? conversion.value
+    : null;
   const isConvertButtonDisabed = useMemo(() => {
     return !baseCurrency || !targetCurrency;
   }, [baseCurrency, targetCurrency]);
-  
-  useEffect(() => {
-    setResult(null);
-  }, [baseCurrency, targetCurrency, amount]);
 
   const handleAmountChange = (val: string) => {
     dispatch(updateSettings({ amount: val }));
@@ -27,7 +30,7 @@ const Convert = () => {
   const convert = async () => {
     const test = await getExchangeRate({ from: baseCurrency, to: targetCurrency });
     const res = test * parseInt(amount);
-    setResult(res);
+    setConversion({ value: res, baseCurrency, targetCurrency, amount });
   }
   return (
     <div className="convertWrapper">

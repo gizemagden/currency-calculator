@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   BarChart as Chart,
   Bar,
@@ -10,7 +9,7 @@ import {
   ResponsiveContainer
 } from "recharts";
 
-import { ChartDataType } from '../../types';
+import type { ChartDataType } from '../../types';
 
 const BarChart = ({
   data

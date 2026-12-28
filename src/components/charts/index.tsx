@@ -1,7 +1,6 @@
-import React from "react";
 import AreaChart from "./AreaChart"; // It does not show the results in a differentiated way.
 import BarChart from "./BarChart";
-import { ChartType, chartMappingType } from '../../types/components';
+import type { ChartType, chartMappingType } from '../../types/components';
 
 const Chart = ({ type, data }: ChartType) => {
   const chartMapping: chartMappingType = {

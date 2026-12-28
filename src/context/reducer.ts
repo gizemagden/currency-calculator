@@ -1,5 +1,5 @@
 import * as ACTION_TYPES from './ActionTypes';
-import { configType, Action } from '../types/context';
+import type { configType, Action } from '../types/context';
 
 export const SettingsReducer = (state: configType, action: Action) => {
   switch (action.type) {

@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   AreaChart as Chart,
   Area,
@@ -9,7 +8,7 @@ import {
   ResponsiveContainer
 } from "recharts";
 
-import { ChartDataType } from '../../types';
+import type { ChartDataType } from '../../types';
 const AreaChart = ({
   data
 }: ChartDataType) => (

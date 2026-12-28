@@ -1,9 +1,10 @@
-import { ChartDataTypeArray, ChartDataType } from '.';
+import type { ChartDataTypeArray, ChartDataType } from '.';
 
 type ButtonProps = {
   extraClasses: string,
   disabled?: boolean,
-  onClick: () => void
+  onClick: () => void,
+  ref?: React.Ref<HTMLButtonElement>
 }
 export type ButtonType = React.PropsWithChildren<ButtonProps>;
 
@@ -34,7 +35,8 @@ export type timeFrameTypes = {
 
 type TimeFrameButtonProps = {
   timeframe: string,
-  onClick: () => void
+  onClick: () => void,
+  ref?: React.Ref<HTMLButtonElement>
 }
 export type TimeframeButtonType = React.PropsWithChildren<TimeFrameButtonProps>;
 
@@ -45,7 +47,8 @@ export type TimeframePopoverType = React.PropsWithChildren<TimeframePopoverProps
 
 type ChartTypeButtonRendererProps = {
   chartType: string,
-  onClick: () => void
+  onClick: () => void,
+  ref?: React.Ref<HTMLButtonElement>
 }
 
 export type ChartTypeButtonType = React.PropsWithChildren<ChartTypeButtonRendererProps>;

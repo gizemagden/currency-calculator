@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { toPng } from 'html-to-image';
 
 import { useSettingsContext } from '../context';
@@ -11,8 +11,8 @@ import Popover from "../components/Popover";
 import DownloadIcon from '../assets/download.svg';
 import ArrowIcon from '../assets/arrow.svg';
 import { getDailyRates } from '../api';
-import { ChartDataTypeArray, ChartTypeEvent, ChartTypePopoverType } from '../types';
-import {
+import type { ChartDataTypeArray, ChartTypeEvent, ChartTypePopoverType } from '../types';
+import type {
   TimeframeButtonType,
   timeFrameTypes,
   TimeframePopoverType,
@@ -26,34 +26,34 @@ const timeFrameMap = {
   7: 'Last Week'
 };
 
-const TimeframeButtonRenderer = React.forwardRef<HTMLButtonElement, TimeframeButtonType>(({ timeframe, onClick }, ref) => (
+const TimeframeButtonRenderer = ({ timeframe, onClick, ref }: TimeframeButtonType) => (
   <Button extraClasses="timeframe" ref={ref} onClick={onClick}>
     <ArrowIcon />
     {timeFrameMap[timeframe as keyof timeFrameTypes]}
   </Button>
-));
+);
 
-const TimeframePopover = React.forwardRef<HTMLUListElement, TimeframePopoverType>(({ handleChange }, ref) => (
-  <ul className="popoverSelection-list" ref={ref} onClick={(event: ChartTypeEvent) => { handleChange(event.target.id); }}>
+const TimeframePopover = ({ handleChange }: TimeframePopoverType) => (
+  <ul className="popoverSelection-list" onClick={(event: ChartTypeEvent) => { handleChange(event.target.id); }}>
     <li id="30">Last 30 Days</li>
     <li id="14">Last 2 Weeks</li>
     <li id="7">Last Week</li>
   </ul>
-));
+);
 
-const ChartTypeButtonRenderer = React.forwardRef<HTMLButtonElement, ChartTypeButtonType>(({ chartType, onClick }, ref) => (
+const ChartTypeButtonRenderer = ({ chartType, onClick, ref }: ChartTypeButtonType) => (
   <Button extraClasses="chartType" ref={ref} onClick={onClick}>
     <ArrowIcon />
     {`${chartType} Chart`}
   </Button>
-));
+);
 
-const ChartTypePopover = React.forwardRef<HTMLUListElement, ChartTypePopoverType>(({ handleChange }, ref) => (
-  <ul className="popoverSelection-list" ref={ref} onClick={(event: ChartTypeEvent) => { handleChange(event.target.id) }}>
+const ChartTypePopover = ({ handleChange }: ChartTypePopoverType) => (
+  <ul className="popoverSelection-list" onClick={(event: ChartTypeEvent) => { handleChange(event.target.id) }}>
     <li id="Bar">Bar Chart</li>
     <li id="Area">Area Chart</li>
   </ul>
-));
+);
 
 const Chart = () => {
   const [chartType, setChartType] = useState('Bar');

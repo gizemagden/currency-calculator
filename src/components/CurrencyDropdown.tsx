@@ -1,15 +1,15 @@
-import React, { useMemo } from 'react';
+import { useMemo, type PropsWithChildren } from 'react';
 import Select, { components } from 'react-select';
 import currencies from '../constants/currencies.json';
 import CurrencyFlag from 'react-currency-flags';
 import "../styles/dropdown.scss";
-import { DropdownProps } from '../types/components';
+import type { DropdownProps } from '../types/components';
 
 const CurrencyFlagComponent = ({ code = '', extraClasses = '' }) => (
   <CurrencyFlag className={`currencyFlag ${extraClasses}`} currency={code} width={36} />
 );
 
-const Control = ({ children, ...props }: React.PropsWithChildren<any>) => (
+const Control = ({ children, ...props }: PropsWithChildren<any>) => (
   <components.Control {...props}>
     {props?.selectProps?.value?.value && <CurrencyFlagComponent extraClasses="withMargin" code={props?.selectProps?.value?.value} />}
     {children}

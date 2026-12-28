@@ -1,10 +1,9 @@
-import React, { forwardRef } from 'react';
 import "../styles/button.scss";
 
-import { ButtonType } from '../types/components';
+import type { ButtonType } from '../types/components';
 
-const Button = forwardRef<HTMLButtonElement, ButtonType>(({ extraClasses, children, ...props }, ref) => (
+const Button = ({ extraClasses, children, ref, ...props }: ButtonType) => (
   <button ref={ref} className={`button ${extraClasses}`} {...props}>{children}</button>
-));
+);
 
 export default Button;
