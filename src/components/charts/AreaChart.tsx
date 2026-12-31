@@ -8,10 +8,10 @@ import {
   ResponsiveContainer
 } from "recharts";
 
-import type { ChartDataType } from '../../types';
+import type { ChartDataProps } from '../../types/components';
 const AreaChart = ({
   data
-}: ChartDataType) => (
+}: ChartDataProps) => (
   <div className="rateChart" id="rateChart">
     <ResponsiveContainer width="100%" height={300}>
       <Chart width={730} height={250} data={data}
@@ -37,11 +37,11 @@ const AreaChart = ({
         <XAxis dataKey="date" />
         <YAxis />
         <CartesianGrid strokeDasharray="3 3" />
-        <Tooltip />
-        <Area type="monotone" dataKey="1. open" stroke="#f08011" fillOpacity={1} fill="url(#color1)" />
-        <Area type="monotone" dataKey="2. high" stroke="#10b56e" fillOpacity={1} fill="url(#color2)" />
-        <Area type="monotone" dataKey="3. low" stroke="#82ca9d" fillOpacity={1} fill="url(#color3)" />
-        <Area type="monotone" dataKey="4. close" stroke="#e834eb" fillOpacity={1} fill="url(#color4)" />
+        <Tooltip itemSorter={() => 0} />
+        <Area type="monotone" dataKey="open" name="Open" stroke="#f08011" fillOpacity={1} fill="url(#color1)" />
+        <Area type="monotone" dataKey="high" name="High" stroke="#10b56e" fillOpacity={1} fill="url(#color2)" />
+        <Area type="monotone" dataKey="low" name="Low" stroke="#82ca9d" fillOpacity={1} fill="url(#color3)" />
+        <Area type="monotone" dataKey="close" name="Close" stroke="#e834eb" fillOpacity={1} fill="url(#color4)" />
       </Chart>
     </ResponsiveContainer>
   </div>

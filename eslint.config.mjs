@@ -20,8 +20,6 @@ export default defineConfig([
     },
     rules: {
       "@typescript-eslint/consistent-type-imports": "error",
-      "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/ban-ts-comment": "off",
       // Also covered by eslint-plugin-react-hooks; keep only the official copy.
       "@eslint-react/error-boundaries": "off",
       "@eslint-react/exhaustive-deps": "off",

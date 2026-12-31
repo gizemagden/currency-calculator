@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { toPng } from 'html-to-image';
 
 import { useSettingsContext } from '../context';
@@ -10,136 +10,95 @@ import Popover from "../components/Popover";
 
 import DownloadIcon from '../assets/download.svg';
 import ArrowIcon from '../assets/arrow.svg';
-import { getDailyRates } from '../api';
-import type { ChartDataTypeArray, ChartTypeEvent, ChartTypePopoverType } from '../types';
+import { useDailyRates } from '../hooks/useDailyRates';
+import { filterByDays } from '../utils';
+import type { ChartKind, Timeframe } from '../types';
 import type {
-  TimeframeButtonType,
-  timeFrameTypes,
-  TimeframePopoverType,
-  ChartTypeButtonType
+  TimeframeButtonProps,
+  TimeframePopoverProps,
+  ChartTypeButtonProps,
+  ChartTypePopoverProps,
 } from '../types/components';
 import "../styles/chart.scss";
 
-const timeFrameMap = {
+const timeframeLabels: Record<Timeframe, string> = {
   30: 'Last 30 Days',
   14: 'Last 2 Weeks',
   7: 'Last Week'
 };
+const timeframes: Timeframe[] = [30, 14, 7];
+const chartKinds: ChartKind[] = ['Bar', 'Area'];
 
-const TimeframeButtonRenderer = ({ timeframe, onClick, ref }: TimeframeButtonType) => (
+const TimeframeButtonRenderer = ({ timeframe, onClick, ref }: TimeframeButtonProps) => (
   <Button extraClasses="timeframe" ref={ref} onClick={onClick}>
     <ArrowIcon />
-    {timeFrameMap[timeframe as keyof timeFrameTypes]}
+    {timeframeLabels[timeframe]}
   </Button>
 );
 
-const TimeframePopover = ({ handleChange }: TimeframePopoverType) => (
-  <ul className="popoverSelection-list" onClick={(event: ChartTypeEvent) => { handleChange(event.target.id); }}>
-    <li id="30">Last 30 Days</li>
-    <li id="14">Last 2 Weeks</li>
-    <li id="7">Last Week</li>
+const TimeframePopover = ({ handleChange }: TimeframePopoverProps) => (
+  <ul className="popoverSelection-list">
+    {timeframes.map((days) => (
+      <li key={days} onClick={() => handleChange(days)}>{timeframeLabels[days]}</li>
+    ))}
   </ul>
 );
 
-const ChartTypeButtonRenderer = ({ chartType, onClick, ref }: ChartTypeButtonType) => (
+const ChartTypeButtonRenderer = ({ chartType, onClick, ref }: ChartTypeButtonProps) => (
   <Button extraClasses="chartType" ref={ref} onClick={onClick}>
     <ArrowIcon />
     {`${chartType} Chart`}
   </Button>
 );
 
-const ChartTypePopover = ({ handleChange }: ChartTypePopoverType) => (
-  <ul className="popoverSelection-list" onClick={(event: ChartTypeEvent) => { handleChange(event.target.id) }}>
-    <li id="Bar">Bar Chart</li>
-    <li id="Area">Area Chart</li>
+const ChartTypePopover = ({ handleChange }: ChartTypePopoverProps) => (
+  <ul className="popoverSelection-list">
+    {chartKinds.map((kind) => (
+      <li key={kind} onClick={() => handleChange(kind)}>{`${kind} Chart`}</li>
+    ))}
   </ul>
 );
 
+const download = () => {
+  const node = document.getElementById('rateChart');
+  if (node) {
+    toPng(node)
+      .then((dataUrl: string) => {
+        const link = document.createElement('a');
+        link.download = 'statistics.png';
+        link.href = dataUrl;
+        link.click();
+      });
+  }
+}
+
 const Chart = () => {
-  const [chartType, setChartType] = useState('Bar');
-  const [chartData, setChartData] = useState<ChartDataTypeArray>([]);
-  const [timeframe, setTimeframe] = useState('30');
-  const [currentChartData, setCurrentChartData] = useState<ChartDataTypeArray>([]);
-  // @ts-ignore
+  const [chartType, setChartType] = useState<ChartKind>('Bar');
+  const [timeframe, setTimeframe] = useState<Timeframe>(30);
   const { state } = useSettingsContext();
   const { settings: { baseCurrency, targetCurrency } } = state;
-  const isViewRateButtonDisabled = useMemo(() => {
-    return !baseCurrency || !targetCurrency;
-  }, [baseCurrency, targetCurrency]);
+  const { rates, error, isLoading, load } = useDailyRates({ from: baseCurrency, to: targetCurrency });
+  const isViewRateButtonDisabled = !baseCurrency || !targetCurrency || isLoading;
+  const hasRecentRates = rates !== null && filterByDays(rates, 30).length > 0;
 
-  const handleChartTypeChange = (value: string) => {
-    setChartType(value);
+  const viewRates = async () => {
+    if (await load()) setTimeframe(30);
   }
 
-  const handleTimeframeChange = (value: string) => {
-    if (value === timeframe) return;
-    setTimeframe(value);
-    let currentResults = chartData;
-    const currentDate = +new Date();
-    switch (value) {
-      case '7':
-        currentResults = chartData.filter(res => {
-          const specificDate = +new Date(res.date);
-          const diffInMs = currentDate - specificDate;
-          const diffInDays = diffInMs / (1000 * 60 * 60 * 24);
-          return diffInDays <= 7;
-        })
-        break;
-      case '14':
-        currentResults = chartData.filter(res => {
-          const specificDate = +new Date(res.date);
-          const diffInMs = currentDate - specificDate;
-          const diffInDays = diffInMs / (1000 * 60 * 60 * 24);
-          return diffInDays <= 14;
-        })
-        break;
-    }
-    setCurrentChartData(currentResults);
-  }
-
-  const download = () => {
-    const node = document.getElementById('rateChart');
-    if (node) {
-      toPng(node)
-        .then((dataUrl: string) => {
-          const link = document.createElement('a');
-          link.download = 'statistics.png';
-          link.href = dataUrl;
-          link.click();
-        });
-    }
-  }
-
-  const getChart = async () => {
-    const res = await getDailyRates({ from: baseCurrency, to: targetCurrency });
-    const d = res.data['Time Series FX (Daily)'];
-    const currentDate = +new Date();
-    const formmattedResults = Object.keys(d)
-      .filter(date => {
-        const specificDate = +new Date(date);
-        const diffInMs = currentDate - specificDate;
-        const diffInDays = diffInMs / (1000 * 60 * 60 * 24);
-        return diffInDays <= 30;
-      })
-      .sort((a, b) => {  return new Date(a).getTime() - new Date(b).getTime()})
-      .map(elem => ({ date: elem, ...d[elem] }));
-    setChartData(formmattedResults);
-    setCurrentChartData(formmattedResults);
-    setTimeframe('30');
-  }
   return (
     <div className='chartTab'>
       <div className='chartTab-line'>
         <CurrencyMatcher />
         <Button
           extraClasses="chartButton"
-          onClick={getChart}
+          onClick={viewRates}
           disabled={isViewRateButtonDisabled}
         >
           View Rates
         </Button>
       </div>
-      {chartData.length > 0 && (
+      {error && <div className="errorMessage" role="alert">{error}</div>}
+      {hasRecentRates && (
         <>
           <div className="modal-actions">
             <Button extraClasses="button download" onClick={download}><DownloadIcon />Download</Button>
@@ -150,7 +109,7 @@ const Chart = () => {
                   ButtonContentProps={{ timeframe }}
                   PopoverContentRenderer={TimeframePopover}
                   PopoverContentProps={{
-                    handleChange: handleTimeframeChange,
+                    handleChange: setTimeframe,
                   }}
                 />
               </div>
@@ -160,13 +119,13 @@ const Chart = () => {
                   ButtonContentProps={{ chartType }}
                   PopoverContentRenderer={ChartTypePopover}
                   PopoverContentProps={{
-                    handleChange: handleChartTypeChange,
+                    handleChange: setChartType,
                   }}
                 />
               </div>
             </div>
           </div>
-          <ChartData type={chartType} data={currentChartData} />
+          <ChartData type={chartType} data={filterByDays(rates, timeframe)} />
         </>
       )}
     </div>

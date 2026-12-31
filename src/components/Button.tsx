@@ -1,8 +1,8 @@
 import "../styles/button.scss";
 
-import type { ButtonType } from '../types/components';
+import type { ButtonProps } from '../types/components';
 
-const Button = ({ extraClasses, children, ref, ...props }: ButtonType) => (
+const Button = ({ extraClasses, children, ref, ...props }: ButtonProps) => (
   <button ref={ref} className={`button ${extraClasses}`} {...props}>{children}</button>
 );
 

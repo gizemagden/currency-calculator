@@ -1,6 +1,5 @@
-import { type FC, type PropsWithChildren, useMemo } from 'react';
+import { type FC, type PropsWithChildren, type MouseEvent, useMemo } from 'react';
 import { useNavigate, useLocation } from "react-router-dom";
-import type { TabTypeTypeEvent } from '../types/components';
 
 import "../styles/modal.scss";
 
@@ -9,8 +8,8 @@ const Modal: FC<PropsWithChildren> = ({ children }) => {
   const location = useLocation();
   const mode = useMemo(() => location.pathname, [location]);
 
-  const handleTabChange = (event: TabTypeTypeEvent) => {
-    navigate(`/${event.target.id}`);
+  const handleTabChange = (event: MouseEvent<HTMLButtonElement>) => {
+    navigate(`/${event.currentTarget.id}`);
   }
 
   return (

@@ -1,62 +1,35 @@
-import type { ChartDataTypeArray, ChartDataType } from '.';
+import type { ButtonHTMLAttributes, PropsWithChildren, Ref } from 'react';
+import type { ChartKind, DailyRate, Timeframe } from '.';
 
-type ButtonProps = {
-  extraClasses: string,
-  disabled?: boolean,
-  onClick: () => void,
-  ref?: React.Ref<HTMLButtonElement>
-}
-export type ButtonType = React.PropsWithChildren<ButtonProps>;
+export type ButtonProps = PropsWithChildren<
+  ButtonHTMLAttributes<HTMLButtonElement> & {
+    extraClasses: string,
+    ref?: Ref<HTMLButtonElement>,
+  }
+>;
 
 export type DropdownProps = {
   value: string,
-  onChange: (value: valuePropType) => void
+  onChange: (code: string) => void,
 }
 
-export type valuePropType = {
-  value: string
+export type ChartDataProps = {
+  data: DailyRate[],
 }
 
-export type ChartType = {
-  type: string,
-  data: ChartDataTypeArray
+export type ChartProps = ChartDataProps & {
+  type: ChartKind,
 }
 
-export type chartMappingType = {
-  [key: string]: React.ComponentType<ChartDataType>,
-}
-
-
-export type timeFrameTypes = {
-  '30': string,
-  '14': string,
-  '7': string
-};
-
-type TimeFrameButtonProps = {
-  timeframe: string,
+type PopoverButtonProps = {
   onClick: () => void,
-  ref?: React.Ref<HTMLButtonElement>
-}
-export type TimeframeButtonType = React.PropsWithChildren<TimeFrameButtonProps>;
-
-type TimeframePopoverProps = {
-  handleChange: (param: any) => void
-}
-export type TimeframePopoverType = React.PropsWithChildren<TimeframePopoverProps>;
-
-type ChartTypeButtonRendererProps = {
-  chartType: string,
-  onClick: () => void,
-  ref?: React.Ref<HTMLButtonElement>
+  ref?: Ref<HTMLButtonElement>,
 }
 
-export type ChartTypeButtonType = React.PropsWithChildren<ChartTypeButtonRendererProps>;
+export type TimeframeButtonProps = PopoverButtonProps & { timeframe: Timeframe };
 
-interface TabEventTarget extends EventTarget {
-  id: string
-}
+export type ChartTypeButtonProps = PopoverButtonProps & { chartType: ChartKind };
 
-export interface TabTypeTypeEvent extends React.MouseEvent<HTMLButtonElement> {
-  target: TabEventTarget
-}
+export type TimeframePopoverProps = { handleChange: (value: Timeframe) => void };
+
+export type ChartTypePopoverProps = { handleChange: (value: ChartKind) => void };

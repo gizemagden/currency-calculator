@@ -20,6 +20,7 @@ A single-page web app for converting between currencies and exploring recent exc
 - **Axios** – HTTP client for the [Alpha Vantage](https://www.alphavantage.co/) API (`CURRENCY_EXCHANGE_RATE`, `FX_DAILY`)
 - **Sass (Dart Sass, SCSS)** – styling, with responsive styles
 - **Webpack 5**, **Babel** (TypeScript + automatic JSX runtime), **SVGR** – build tooling
+- **Vitest** and **React Testing Library** – tests (no API key needed)
 - **ESLint 10** (flat config, `typescript-eslint`, `@eslint-react`, `react-hooks`) – linting
 
 ## Getting started
@@ -43,6 +44,7 @@ A single-page web app for converting between currencies and exploring recent exc
    Other scripts:
 
    ```bash
+   npm test           # unit and component tests
    npm run build      # production bundle
    npm run typecheck  # TypeScript 7 type-check
    npm run lint       # ESLint

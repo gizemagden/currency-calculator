@@ -1,30 +1,16 @@
-export type ChartDataType = {
-  data: ChartDataItemType[]
-};
-
-export type ChartDataTypeArray = ChartDataItemType[]
-
-export type ChartDataItemType = {
-  "1. open": string,
-  "2. high": string,
-  "3. low": string,
-  "4. close": string,
-  date: string
+export type CurrencyPair = {
+  from: string,
+  to: string,
 }
 
-export type valuePropType = {
-  value: string
+export type DailyRate = {
+  date: string,
+  open: number,
+  high: number,
+  low: number,
+  close: number,
 }
 
-type ChartTypePopoverProps = {
-  handleChange: (param: any) => void
-}
-export type ChartTypePopoverType = React.PropsWithChildren<ChartTypePopoverProps>;
+export type Timeframe = 7 | 14 | 30;
 
-interface ChartTypeEventTarget extends EventTarget {
-  id: number
-}
-
-export interface ChartTypeEvent extends React.MouseEvent<HTMLUListElement> {
-  target: ChartTypeEventTarget
-}
+export type ChartKind = 'Bar' | 'Area';

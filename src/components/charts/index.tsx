@@ -1,12 +1,15 @@
+import type { ComponentType } from 'react';
 import AreaChart from "./AreaChart"; // It does not show the results in a differentiated way.
 import BarChart from "./BarChart";
-import type { ChartType, chartMappingType } from '../../types/components';
+import type { ChartDataProps, ChartProps } from '../../types/components';
+import type { ChartKind } from '../../types';
 
-const Chart = ({ type, data }: ChartType) => {
-  const chartMapping: chartMappingType = {
-    'Area': AreaChart,
-    'Bar': BarChart
-  };
+const chartMapping: Record<ChartKind, ComponentType<ChartDataProps>> = {
+  Area: AreaChart,
+  Bar: BarChart,
+};
+
+const Chart = ({ type, data }: ChartProps) => {
   const Wizard = chartMapping[type];
   return (
     <Wizard data={data} />

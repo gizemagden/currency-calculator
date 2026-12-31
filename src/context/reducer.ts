@@ -1,7 +1,7 @@
 import * as ACTION_TYPES from './ActionTypes';
-import type { configType, Action } from '../types/context';
+import type { Action, SettingsState } from '../types/context';
 
-export const SettingsReducer = (state: configType, action: Action) => {
+export const SettingsReducer = (state: SettingsState, action: Action): SettingsState => {
   switch (action.type) {
     case ACTION_TYPES.UPDATE_SETTINGS:
       return {
