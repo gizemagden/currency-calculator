@@ -14,17 +14,21 @@ const PairPage = () => {
   return <Convert key={`${from}/${to}`} pair={{ from, to }} />;
 }
 
+export const AppRoutes = () => (
+  <Routes>
+    <Route path="/" element={<Convert />} />
+    <Route path="/pair/:from/:to" element={<PairPage />} />
+    <Route path="*" element={<Navigate to="/" replace />} />
+  </Routes>
+);
+
 const App = () => {
   return (
     <SettingsContextProvider>
       <BrowserRouter>
         <Header />
         <main>
-          <Routes>
-            <Route path="/" element={<Convert />} />
-            <Route path="/pair/:from/:to" element={<PairPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <AppRoutes />
         </main>
       </BrowserRouter>
     </SettingsContextProvider>

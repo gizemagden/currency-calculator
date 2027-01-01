@@ -1,8 +1,8 @@
 import { screen } from '@testing-library/react';
 import axios from 'axios';
 import { describe, expect, it, vi } from 'vitest';
-import { apiResponses, pickCurrency, renderWithSettings } from '../test/helpers';
-import Convert from './Convert';
+import { wait } from '../utils/wait';
+import { apiResponses, pickCurrency, renderApp } from '../test/helpers';
 
 // Recharts draws nothing without real layout, so show which points it was given.
 vi.mock('../components/charts', () => ({
@@ -13,7 +13,7 @@ vi.mock('../components/charts', () => ({
 
 const setup = () => {
   const get = vi.spyOn(axios, 'get').mockImplementation(apiResponses());
-  const user = renderWithSettings(<Convert />);
+  const user = renderApp();
   const convert = () => user.click(screen.getByRole('button', { name: 'Convert' }));
   return { get, user, convert };
 };
@@ -24,10 +24,12 @@ describe('Chart', () => {
     const { get, convert } = setup();
     expect(chart()).toBeNull();
     await convert();
-    expect(await screen.findByText('= 2 EUR')).toBeTruthy();
+    expect(await screen.findByText('= 2.00 EUR')).toBeTruthy();
     expect(chart()).toBe('Bar:3');
     expect(get.mock.calls.map(([url]) => url.match(/function=(\w+)/)?.[1]))
       .toEqual(['CURRENCY_EXCHANGE_RATE', 'FX_DAILY']);
+    // The API blocks requests sent too close together.
+    expect(wait).toHaveBeenCalledWith(1100);
   });
 
   it('keeps the chart when only the amount changes', async () => {
@@ -87,7 +89,7 @@ describe('Chart', () => {
       return apiResponses()(url);
     });
     await convert();
-    expect(await screen.findByText('= 2 EUR')).toBeTruthy();
+    expect(await screen.findByText('= 2.00 EUR')).toBeTruthy();
     expect(screen.getByRole('alert').textContent).toMatch('Could not reach');
     expect(chart()).toBeNull();
   });

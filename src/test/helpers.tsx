@@ -1,11 +1,19 @@
-import type { ReactElement } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { AppRoutes } from '../App';
 import { SettingsContextProvider } from '../context';
 
-export const renderWithSettings = (ui: ReactElement) => {
+/** Renders the app's real routes, starting at `path`. */
+export const renderApp = (path = '/') => {
   const user = userEvent.setup();
-  render(<SettingsContextProvider>{ui}</SettingsContextProvider>);
+  render(
+    <SettingsContextProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </SettingsContextProvider>,
+  );
   return user;
 };
 

@@ -22,10 +22,17 @@ const request = async <T,>(url: string, dataKey: string): Promise<T> => {
   throw new Error('The exchange rate service declined the request. The request limit may have been reached, so try again later.');
 }
 
+// Anything but a positive number means the response is not what we expect.
+const toRate = (value: string | undefined) => {
+  const rate = Number(value);
+  if (Number.isFinite(rate) && rate > 0) return rate;
+  throw new Error('The exchange rate service sent an unreadable response. Try again later.');
+}
+
 export const getExchangeRate = async ({ from, to }: CurrencyPair): Promise<number> => {
   const url = `${baseURL}CURRENCY_EXCHANGE_RATE&from_currency=${from}&to_currency=${to}&apikey=${apiKey}`;
   const data = await request<ExchangeRateData>(url, 'Realtime Currency Exchange Rate');
-  return Number(data['5. Exchange Rate']);
+  return toRate(data['5. Exchange Rate']);
 }
 
 /** All available daily rates, oldest first. */
@@ -35,10 +42,10 @@ export const getDailyRates = async ({ from, to }: CurrencyPair): Promise<DailyRa
   return Object.entries(data)
     .map(([date, values]) => ({
       date,
-      open: Number(values['1. open']),
-      high: Number(values['2. high']),
-      low: Number(values['3. low']),
-      close: Number(values['4. close']),
+      open: toRate(values['1. open']),
+      high: toRate(values['2. high']),
+      low: toRate(values['3. low']),
+      close: toRate(values['4. close']),
     }))
     .sort((a, b) => a.date.localeCompare(b.date));
 }

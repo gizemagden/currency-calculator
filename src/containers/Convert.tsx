@@ -9,6 +9,8 @@ import PopularPairs from '../components/PopularPairs';
 import { useConversion } from '../hooks/useConversion';
 import { useDailyRates } from '../hooks/useDailyRates';
 import type { CurrencyPair, Timeframe } from '../types';
+import { formatAmount } from '../utils/format';
+import { wait } from '../utils/wait';
 import Chart from './Chart';
 
 const REQUEST_GAP_MS = 1100;
@@ -26,9 +28,11 @@ const Convert = ({ pair }: { pair?: CurrencyPair }) => {
   const history = useDailyRates({ from: baseCurrency, to: targetCurrency });
   const [timeframe, setTimeframe] = useState<Timeframe>(30);
   const [isConverting, setIsConverting] = useState(false);
-  const isConvertButtonDisabled = !baseCurrency || !targetCurrency || amount === '' || isConverting;
+  const isAmountInvalid = amount !== '' && !(Number.isFinite(Number(amount)) && Number(amount) >= 0);
+  const isConvertButtonDisabled = !baseCurrency || !targetCurrency || amount === '' || isAmountInvalid || isConverting;
   // Both requests often fail for the same reason, so each message is shown once.
-  const errors = [...new Set([error, history.error].filter((message) => message !== null))];
+  const amountError = isAmountInvalid ? 'Enter an amount of zero or more.' : null;
+  const errors = [...new Set([amountError, error, history.error].filter((message) => message !== null))];
 
   const isMountedRef = useRef(false);
   const hasAutoLoadedRef = useRef(false);
@@ -37,7 +41,7 @@ const Convert = ({ pair }: { pair?: CurrencyPair }) => {
     setIsConverting(true);
     await convert();
     // The API blocks requests sent too close together.
-    await new Promise((resolve) => setTimeout(resolve, REQUEST_GAP_MS));
+    await wait(REQUEST_GAP_MS);
     // Leaving the page during the pause saves the second request.
     if (!isMountedRef.current) return;
     if (await history.load()) setTimeframe(30);
@@ -76,7 +80,7 @@ const Convert = ({ pair }: { pair?: CurrencyPair }) => {
         <div className="convert">
           <div className="convert-amount">
             <h5>Amount</h5>
-            <input value={amount} type="number" onChange={(e) => { dispatch(updateSettings({ amount: e.target.value })); }} />
+            <input value={amount} type="number" min="0" onChange={(e) => { dispatch(updateSettings({ amount: e.target.value })); }} />
           </div>
           <CurrencyMatcher />
         </div>
@@ -88,11 +92,11 @@ const Convert = ({ pair }: { pair?: CurrencyPair }) => {
           >
             Convert
           </Button>
-          {result !== null && (
+          {result !== null && !isAmountInvalid && (
             <div className='convert-results'>
               <span>{`${amount} ${baseCurrency}`}</span>
               <b>
-                <span>{` = ${result} ${targetCurrency}`}</span>
+                <span>{` = ${formatAmount(result, targetCurrency)} ${targetCurrency}`}</span>
               </b>
             </div>
           )}
