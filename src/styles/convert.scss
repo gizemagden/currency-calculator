@@ -71,9 +71,13 @@
     gap: 16px;
     margin-top: 20px;
   }
+  // An empty status takes no space, but stays in the page for screen readers.
+  &-status:empty {
+    position: absolute;
+  }
   &-results {
-    animation: 1s fadeIn forwards;
-    visibility: hidden;
+    // Fades opacity only: hidden content would not be announced.
+    animation: 1s fadeIn;
     font-size: 26px;
     overflow-wrap: anywhere;
   }
@@ -84,7 +88,6 @@
     opacity: 0;
   }
   100% {
-    visibility: visible;
     opacity: 1;
   }
 }

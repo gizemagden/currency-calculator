@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSettingsContext } from '../context';
 import { updateSettings } from '../context/ActionCreators';
@@ -34,6 +34,7 @@ const Convert = ({ pair }: { pair?: CurrencyPair }) => {
   const amountError = isAmountInvalid ? 'Enter an amount of zero or more.' : null;
   const errors = [...new Set([amountError, error, history.error].filter((message) => message !== null))];
 
+  const amountId = useId();
   const isMountedRef = useRef(false);
   const hasAutoLoadedRef = useRef(false);
 
@@ -79,8 +80,8 @@ const Convert = ({ pair }: { pair?: CurrencyPair }) => {
       <div className="convertWrapper">
         <div className="convert">
           <div className="convert-amount">
-            <h5>Amount</h5>
-            <input value={amount} type="number" min="0" onChange={(e) => { dispatch(updateSettings({ amount: e.target.value })); }} />
+            <label className="fieldLabel" htmlFor={amountId}>Amount</label>
+            <input id={amountId} value={amount} type="number" min="0" onChange={(e) => { dispatch(updateSettings({ amount: e.target.value })); }} />
           </div>
           <CurrencyMatcher />
         </div>
@@ -92,14 +93,17 @@ const Convert = ({ pair }: { pair?: CurrencyPair }) => {
           >
             Convert
           </Button>
-          {result !== null && !isAmountInvalid && (
-            <div className='convert-results'>
-              <span>{`${amount} ${baseCurrency}`}</span>
-              <b>
-                <span>{` = ${formatAmount(result, targetCurrency)} ${targetCurrency}`}</span>
-              </b>
-            </div>
-          )}
+          {/* Always rendered: screen readers only announce changes to a region that already exists. */}
+          <div className="convert-status" role="status">
+            {result !== null && !isAmountInvalid && (
+              <div className='convert-results'>
+                <span>{`${amount} ${baseCurrency}`}</span>
+                <b>
+                  <span>{` = ${formatAmount(result, targetCurrency)} ${targetCurrency}`}</span>
+                </b>
+              </div>
+            )}
+          </div>
           {errors.length > 0 && (
             <div>
               {errors.map((message) => <div key={message} className="errorMessage" role="alert">{message}</div>)}
@@ -108,7 +112,7 @@ const Convert = ({ pair }: { pair?: CurrencyPair }) => {
         </div>
       </div>
       {pair
-        ? <Chart rates={history.rates} timeframe={timeframe} onTimeframeChange={setTimeframe} />
+        ? <Chart pair={pair} rates={history.rates} timeframe={timeframe} onTimeframeChange={setTimeframe} />
         : <PopularPairs />}
     </>
   );

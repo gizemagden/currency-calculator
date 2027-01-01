@@ -1,8 +1,8 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import axios from 'axios';
 import { describe, expect, it, vi } from 'vitest';
 import { wait } from '../utils/wait';
-import { apiResponses, pickCurrency, renderApp } from '../test/helpers';
+import { apiResponses, daysAgo, pickCurrency, renderApp } from '../test/helpers';
 
 // Recharts draws nothing without real layout, so show which points it was given.
 vi.mock('../components/charts', () => ({
@@ -100,5 +100,20 @@ describe('Chart', () => {
     await convert();
     expect((await screen.findByRole('alert')).textContent).toMatch('Could not reach');
     expect(chart()).toBeNull();
+  });
+
+  it('offers the charted rates as a table that follows the time range', async () => {
+    const { user, convert } = setup();
+    await convert();
+    const table = await screen.findByRole('table', { name: 'USD to EUR daily rates' });
+    expect(within(table).getAllByRole('columnheader').map((cell) => cell.textContent))
+      .toEqual(['Date', 'Open', 'High', 'Low', 'Close']);
+    expect(within(table).getAllByRole('row')).toHaveLength(4);
+    expect(within(table).getByRole('rowheader', { name: daysAgo(1) })).toBeTruthy();
+    expect(within(table).getAllByRole('cell').slice(0, 4).map((cell) => cell.textContent))
+      .toEqual(['0.9', '0.92', '0.89', '0.91']);
+
+    await user.click(screen.getByRole('button', { name: '7 days' }));
+    expect(within(table).getAllByRole('row')).toHaveLength(2);
   });
 });

@@ -4,6 +4,7 @@ import { toPng } from 'html-to-image';
 import Button from "../components/Button";
 import ChartData from '../components/charts';
 import SegmentedControl from "../components/SegmentedControl";
+import RatesTable from '../components/RatesTable';
 
 import DownloadIcon from '../assets/download.svg';
 import { filterByDays } from '../utils';
@@ -34,9 +35,11 @@ const download = () => {
   }
 }
 
-const Chart = ({ rates, timeframe, onTimeframeChange }: RateHistoryProps) => {
+const Chart = ({ pair, rates, timeframe, onTimeframeChange }: RateHistoryProps) => {
   const [chartType, setChartType] = useState<ChartKind>('Bar');
   if (rates === null || filterByDays(rates, 30).length === 0) return null;
+
+  const visibleRates = filterByDays(rates, timeframe);
 
   return (
     <section className="history" aria-label="Rate history">
@@ -47,7 +50,8 @@ const Chart = ({ rates, timeframe, onTimeframeChange }: RateHistoryProps) => {
           <SegmentedControl label="Chart type" options={chartOptions} value={chartType} onChange={setChartType} />
         </div>
       </div>
-      <ChartData type={chartType} data={filterByDays(rates, timeframe)} />
+      <ChartData type={chartType} data={visibleRates} />
+      <RatesTable from={pair.from} to={pair.to} rates={visibleRates} />
     </section>
   );
 }

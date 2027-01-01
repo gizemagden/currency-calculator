@@ -36,3 +36,35 @@
     border-radius: 8px;
   }
 }
+.ratesTable {
+  margin-top: 16px;
+  overflow-x: auto;
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    &:focus-visible {
+      outline: 3px solid $blue;
+      outline-offset: 2px;
+    }
+  }
+  table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  caption {
+    margin-bottom: 8px;
+    text-align: left;
+    color: $ink-quiet;
+  }
+  th,
+  td {
+    padding: 6px 12px;
+    border-bottom: 1px solid $line;
+    text-align: right;
+  }
+  th:first-child {
+    text-align: left;
+  }
+}

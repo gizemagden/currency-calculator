@@ -29,8 +29,9 @@ const IconOption = (props: OptionProps<CurrencyOption, false>) => (
   </components.Option>
 );
 
-const CurrencyDropdown = ({ value, onChange }: DropdownProps) => (
+const CurrencyDropdown = ({ inputId, value, onChange }: DropdownProps) => (
   <Select<CurrencyOption>
+    inputId={inputId}
     value={currencyOptions.find(option => option.value === value)}
     options={currencyOptions}
     onChange={(option) => { if (option) onChange(option.value); }}

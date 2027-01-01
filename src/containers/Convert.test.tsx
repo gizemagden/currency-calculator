@@ -87,4 +87,23 @@ describe('Convert', () => {
     await waitFor(() => expect(get).toHaveBeenCalledTimes(2));
     expect(screen.queryByText(/^= /)).toBeNull();
   });
+
+  it('names the amount field and both currency dropdowns', () => {
+    setup();
+    expect(screen.getByRole('spinbutton', { name: 'Amount' })).toBeTruthy();
+    expect(screen.getByRole('combobox', { name: 'From' })).toBeTruthy();
+    expect(screen.getByRole('combobox', { name: 'To' })).toBeTruthy();
+  });
+
+  it('announces the result in a live region that exists beforehand', async () => {
+    const { user, button } = setup();
+    const status = screen.getAllByRole('status').find((node) => node.classList.contains('convert-status'));
+    expect(status?.textContent).toBe('');
+    await user.click(button);
+    await screen.findByText('= 2.00 EUR');
+    // The home page is replaced by the pair page, so look the region up again.
+    const current = document.querySelector('.convert-status');
+    expect(current?.getAttribute('role')).toBe('status');
+    expect(current?.textContent).toBe('1 USD = 2.00 EUR');
+  });
 });
