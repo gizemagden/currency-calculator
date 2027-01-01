@@ -28,3 +28,7 @@ export const dailyResponse = (ages: number[]) => ({
     ])),
   },
 });
+
+/** Answers both endpoints: the live rate and the daily history. */
+export const apiResponses = (rate = '2.0', ages = [1, 10, 20, 40]) => async (url: string) =>
+  url.includes('FX_DAILY') ? dailyResponse(ages) : rateResponse(rate);

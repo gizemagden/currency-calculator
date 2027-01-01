@@ -1,40 +1,37 @@
+@use "tokens" as *;
+
 .button {
-  padding: 6px 8px;
-  border: none;
-  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  margin: 6px;
+  height: 52px;
+  padding: 0 24px;
+  border: 1.5px solid $blue;
+  border-radius: 10px;
+  background: $blue;
   color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  background-color: #1C87D4;
-  position: relative;
   svg {
-    margin-right: 5px;
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    rect {
+      fill: none;
+    }
+    path {
+      fill: currentColor;
+    }
   }
-  &.download {
-    background-color: #1AE246;
-  }
-  &.timeframe {
-    background-color: #CCBDF6;
-  }
-  &.chartType {
-    background-color: #12b5a6;
-  }
-  &.statistics {
-    background-color: #AD99FC;
-  }
-  &.convertMe {
-    margin: 30px 0;
-    float: right;
-  }
-  &:hover {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.24) 0 0);
+  &:hover:not(:disabled) {
+    background: $blue-dark;
+    border-color: $blue-dark;
   }
   &:disabled {
-    opacity: .5;
+    background: #fff;
+    border-color: $border;
+    color: $ink-quiet;
     cursor: not-allowed;
   }
 }

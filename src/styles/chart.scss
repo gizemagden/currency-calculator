@@ -1,15 +1,38 @@
-.chartTab {
-  padding: 10px;
-  &-line {
+@use "tokens" as *;
+
+.history {
+  padding: 24px $gutter 32px;
+}
+.chart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  .side {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    .convert-matcher {
-      flex-grow: 1;
-      margin: 6px;
-    }
+    flex-wrap: wrap;
+    gap: 12px;
   }
 }
 .rateChart {
   overflow: hidden;
+  &-note {
+    margin: 8px 0 0;
+    font-size: 14px;
+    text-align: center;
+    color: $ink-quiet;
+  }
+  .recharts-cartesian-axis-tick-value {
+    fill: $ink-quiet;
+    font-size: 14px;
+  }
+  .recharts-legend-item-text {
+    color: $ink !important;
+  }
+  .recharts-default-tooltip {
+    border-color: $border !important;
+    border-radius: 8px;
+  }
 }

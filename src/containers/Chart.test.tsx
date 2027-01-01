@@ -1,8 +1,8 @@
 import { screen } from '@testing-library/react';
 import axios from 'axios';
 import { describe, expect, it, vi } from 'vitest';
-import { dailyResponse, pickCurrency, renderWithSettings } from '../test/helpers';
-import Chart from './Chart';
+import { apiResponses, pickCurrency, renderWithSettings } from '../test/helpers';
+import Convert from './Convert';
 
 // Recharts draws nothing without real layout, so show which points it was given.
 vi.mock('../components/charts', () => ({
@@ -12,51 +12,90 @@ vi.mock('../components/charts', () => ({
 }));
 
 const setup = () => {
-  const get = vi.spyOn(axios, 'get').mockResolvedValue(dailyResponse([1, 10, 20, 40]));
-  const user = renderWithSettings(<Chart />);
-  const viewRates = () => user.click(screen.getByRole('button', { name: 'View Rates' }));
-  return { get, user, viewRates };
+  const get = vi.spyOn(axios, 'get').mockImplementation(apiResponses());
+  const user = renderWithSettings(<Convert />);
+  const convert = () => user.click(screen.getByRole('button', { name: 'Convert' }));
+  return { get, user, convert };
 };
 const chart = () => screen.queryByTestId('chart')?.textContent ?? null;
 
 describe('Chart', () => {
+  it('calls both endpoints on Convert and shows the result with the chart', async () => {
+    const { get, convert } = setup();
+    expect(chart()).toBeNull();
+    await convert();
+    expect(await screen.findByText('= 2 EUR')).toBeTruthy();
+    expect(chart()).toBe('Bar:3');
+    expect(get.mock.calls.map(([url]) => url.match(/function=(\w+)/)?.[1]))
+      .toEqual(['CURRENCY_EXCHANGE_RATE', 'FX_DAILY']);
+  });
+
+  it('keeps the chart when only the amount changes', async () => {
+    const { user, convert } = setup();
+    await convert();
+    await user.type(screen.getByRole('spinbutton'), '5');
+    expect(screen.queryByText(/^= /)).toBeNull();
+    expect(chart()).toBe('Bar:3');
+  });
+
+  it('goes back to 30 days after converting again', async () => {
+    const { user, convert } = setup();
+    await convert();
+    await user.click(screen.getByRole('button', { name: '7 days' }));
+    await convert();
+    expect(chart()).toBe('Bar:3');
+  });
+
   it('shows the last 30 days', async () => {
-    const { viewRates } = setup();
-    await viewRates();
+    const { convert } = setup();
+    await convert();
     expect(chart()).toBe('Bar:3');
   });
 
   it('filters by timeframe and can widen it again', async () => {
-    const { user, viewRates } = setup();
-    await viewRates();
-    await user.click(screen.getByText('Last Week', { selector: 'li' }));
+    const { user, convert } = setup();
+    await convert();
+    await user.click(screen.getByRole('button', { name: '7 days' }));
     expect(chart()).toBe('Bar:1');
-    await user.click(screen.getByText('Last 2 Weeks', { selector: 'li' }));
+    await user.click(screen.getByRole('button', { name: '14 days' }));
     expect(chart()).toBe('Bar:2');
-    await user.click(screen.getByText('Last 30 Days', { selector: 'li' }));
+    await user.click(screen.getByRole('button', { name: '30 days' }));
     expect(chart()).toBe('Bar:3');
   });
 
   it('switches the chart type', async () => {
-    const { user, viewRates } = setup();
-    await viewRates();
-    await user.click(screen.getByText('Area Chart', { selector: 'li' }));
+    const { user, convert } = setup();
+    await convert();
+    await user.click(screen.getByRole('button', { name: 'Area' }));
     expect(chart()).toBe('Area:3');
+    expect(screen.getByRole('button', { name: 'Area' }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('shows the chart only for the pair it was loaded for', async () => {
-    const { user, viewRates } = setup();
-    await viewRates();
+    const { user, convert } = setup();
+    await convert();
     await pickCurrency(user, 1, 'GBP');
     expect(chart()).toBeNull();
     await pickCurrency(user, 1, 'EUR');
     expect(chart()).toBe('Bar:3');
   });
 
+  it('still shows the result when only the history fails', async () => {
+    const { get, convert } = setup();
+    get.mockImplementation(async (url: string) => {
+      if (url.includes('FX_DAILY')) throw new Error('offline');
+      return apiResponses()(url);
+    });
+    await convert();
+    expect(await screen.findByText('= 2 EUR')).toBeTruthy();
+    expect(screen.getByRole('alert').textContent).toMatch('Could not reach');
+    expect(chart()).toBeNull();
+  });
+
   it('shows an error when rates cannot be loaded', async () => {
-    const { get, viewRates } = setup();
+    const { get, convert } = setup();
     get.mockRejectedValue(new Error('offline'));
-    await viewRates();
+    await convert();
     expect((await screen.findByRole('alert')).textContent).toMatch('Could not reach');
     expect(chart()).toBeNull();
   });

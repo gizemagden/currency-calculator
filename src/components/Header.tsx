@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom';
+
 
 const Header = () => {
   return (
-    <div className='header'>Currency Calculator</div>
+    <header className='header'><h1><Link to="/">Currency Calculator</Link></h1></header>
   );
 }
 

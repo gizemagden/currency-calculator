@@ -10,6 +10,7 @@ import {
 } from "recharts";
 
 import type { ChartDataProps } from '../../types/components';
+import { axisNote, gridColor, rateDomain, seriesColors, tooltipItemStyle } from './theme';
 
 const BarChart = ({
   data
@@ -17,17 +18,18 @@ const BarChart = ({
   <div className="rateChart" id="rateChart">
     <ResponsiveContainer width="100%" height={300}>
       <Chart width={2000} height={250} data={data}>
-        <CartesianGrid strokeDasharray="3 3" />
+        <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
         <XAxis dataKey="date" />
-        <YAxis tickCount={10}/>
-        <Tooltip itemSorter={() => 0} />
+        <YAxis domain={rateDomain} width="auto" />
+        <Tooltip itemSorter={() => 0} itemStyle={tooltipItemStyle} />
         <Legend itemSorter={null} />
-        <Bar dataKey="open" name="Open" fill="#5603AD" />
-        <Bar dataKey="high" name="High" fill="#12b5a6" />
-        <Bar dataKey="low" name="Low" fill="#f02011" />
-        <Bar dataKey="close" name="Close" fill="#e5fc12" />
+        <Bar dataKey="open" name="Open" fill={seriesColors.open} radius={[4, 4, 0, 0]} />
+        <Bar dataKey="high" name="High" fill={seriesColors.high} radius={[4, 4, 0, 0]} />
+        <Bar dataKey="low" name="Low" fill={seriesColors.low} radius={[4, 4, 0, 0]} />
+        <Bar dataKey="close" name="Close" fill={seriesColors.close} radius={[4, 4, 0, 0]} />
       </Chart>
     </ResponsiveContainer>
+    <p className="rateChart-note">{axisNote}</p>
   </div>
 )
 

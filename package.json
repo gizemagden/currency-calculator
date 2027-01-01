@@ -46,7 +46,6 @@
     "webpack-dev-server": "^6.4.1"
   },
   "dependencies": {
-    "@floating-ui/react": "^0.27.20",
     "axios": "^1.23.0",
     "html-to-image": "^2.3.56",
     "react": "^19.3.1",

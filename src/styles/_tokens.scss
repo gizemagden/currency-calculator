@@ -1,0 +1,12 @@
+$ink: #14123D;
+$ink-quiet: #4A4770;
+$blue: #1F5FBF;
+$blue-dark: #1A4FA6;
+$error: #B3261E;
+$lavender: #DCD5F8;
+$lavender-pale: #F3F0FD;
+$border: #6E6A94;
+$line: #DEDCEA;
+
+// Keeps content 1120px wide while backgrounds run edge to edge.
+$gutter: max(16px, calc((100% - 1120px) / 2));

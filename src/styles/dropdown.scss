@@ -1,8 +1,52 @@
+@use "tokens" as *;
+
 .currencyFlag {
-  border-radius: 4px;
-  margin-right: 4px;
+  border-radius: 3px;
+  margin-right: 8px;
   vertical-align: middle;
+  box-shadow: 0 0 0 1px $line;
   &.withMargin {
-    margin: 4px;
+    margin: 0 4px 0 12px;
+  }
+}
+
+// Two classes, so these win over react-select's own single-class styles.
+div.currency__control {
+  min-height: 52px;
+  border: 1.5px solid $border;
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  &:hover {
+    border-color: $blue;
+  }
+  &.currency__control--is-focused {
+    border-color: $blue;
+    box-shadow: 0 0 0 2px $blue;
+  }
+}
+
+div .currency__single-value,
+div .currency__input-container {
+  color: $ink;
+  font-weight: 600;
+}
+
+div.currency__menu {
+  border: 1.5px solid $border;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(20, 18, 61, .22);
+  overflow: hidden;
+  z-index: 5;
+}
+
+div.currency__option {
+  color: $ink;
+  cursor: pointer;
+  &.currency__option--is-focused {
+    background: $lavender-pale;
+  }
+  &.currency__option--is-selected {
+    background: $lavender;
   }
 }

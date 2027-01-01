@@ -1,63 +1,81 @@
+@use "tokens" as *;
+
+%panel {
+  min-width: 0;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1.5px solid $border;
+  border-radius: 12px;
+  &:focus-within {
+    border-color: $blue;
+    box-shadow: 0 0 0 2px $blue;
+  }
+}
+
 .convertWrapper {
-  padding: 10px;
+  background: $lavender;
+  padding: 20px $gutter 32px;
 }
 .convert {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  > div {
-    flex-grow: 1;
-    margin: 5px;
-  }
+  align-items: stretch;
+  gap: 16px;
   &-amount {
-    flex-grow: 0 !important;
-    max-width: 200px;
+    @extend %panel;
+    flex: 0 0 260px;
     input {
-      border: 1px solid hsl(0, 0%, 80%);
-      border-radius: 6px;
-      box-shadow: none;
-      padding: 12px;
-      height: 38px;
-      font-size: 16px;
       width: 100%;
+      height: 52px;
+      padding: 0;
+      border: 0;
+      background: transparent;
       outline: none;
-      &:focus {
-        border: 2px solid #2684ff;
-      }
+      font-size: 36px;
+      font-weight: 600;
     }
   }
   &-matcher {
+    flex: 1;
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    &-source {
-      &-from {
-        width: calc(50% - 10px);
-      }
-    }
-  
-    &-arrows {
-      cursor: pointer;
-      margin: 0 10px 5px;
-      flex-grow: 0 !important;
-    }
+    align-items: stretch;
+    gap: 16px;
+    &-source-from,
     &-to {
-      width: calc(50% - 10px);
+      @extend %panel;
+      flex: 1;
+    }
+    &-arrows {
+      align-self: center;
+      display: flex;
+      button {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: $blue;
+        cursor: pointer;
+        &:hover {
+          background: $blue-dark;
+        }
+      }
     }
   }
   &-footer {
     display: flex;
-    width: 100%;
+    flex-direction: row-reverse;
     justify-content: space-between;
     align-items: center;
-    flex-direction: row-reverse;
+    gap: 16px;
+    margin-top: 20px;
   }
   &-results {
-    animation: 1s fadeIn;
-    animation-fill-mode: forwards;
+    animation: 1s fadeIn forwards;
     visibility: hidden;
     font-size: 26px;
-    margin: 5px;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -68,5 +86,11 @@
   100% {
     visibility: visible;
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .convert-results {
+    animation-duration: 0s;
   }
 }

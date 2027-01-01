@@ -1,39 +1,31 @@
-@media screen and (max-width: 716px) {
-  .convert {
+@media screen and (max-width: 860px) {
+  .convert,
+  .convert-matcher {
     flex-direction: column;
-    align-items: center;
-    &-amount, &-matcher {
-      flex-direction: column;
-      width: 100%;
-      max-width: 100%;
-      > div {
-        width: 100%;
-      }
-    }
-    &-to {
-      width: 100%;
-    }
-    &-matcher {
-      &-arrows {
-        justify-content: center;
-        display: flex;
-        transform: rotate(90deg);
-        margin-top: 20px;
-      }
-    }
   }
-  .chartTab {
-    &-line {
-      flex-direction: column;
-    }
+  .convert-amount,
+  .convert .convert-matcher,
+  .convert-matcher-source-from,
+  .convert-matcher-to {
+    flex: none;
+    width: 100%;
+  }
+  .convert-matcher-arrows {
+    transform: rotate(90deg);
   }
 }
 
-@media screen and (max-width: 425px) {
-  .modal-actions {
+@media screen and (max-width: 500px) {
+  .chart-actions,
+  .chart-actions .side {
     flex-direction: column;
-    .side {
-      justify-content: space-between;
-    }
+    align-items: stretch;
+  }
+  .chart-actions .segmented button {
+    flex: 1;
+  }
+  .convert-footer {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

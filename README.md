@@ -1,20 +1,20 @@
 # Currency Calculator
 
-A single-page web app for converting between currencies and exploring recent exchange-rate trends. Pick a base and target currency to get the live rate, or view the last 30 days, 2 weeks, or week as a bar or area chart and download it as a PNG.
+A single-page web app for converting between currencies and exploring recent exchange-rate trends. Pick a base and target currency and press Convert to get the live rate, with the last 30 days, 2 weeks, or week below it as a bar or area chart that you can download as a PNG.
 
 ## Features
 
 - **Convert** – real-time exchange rate between any two supported currencies, with flags and symbols.
-- **Chart** – daily rate history with selectable timeframe (7 / 14 / 30 days) and chart type (bar / area).
+- **Chart** – shown on the same page after converting: daily rate history with selectable timeframe (7 / 14 / 30 days) and chart type (bar / area).
+- **Popular pairs** – shortcuts on the home page to each pair's own page (`/pair/USD/EUR`).
 - **Export** – download the chart as an image.
 
 ## Technologies
 
 - **React 19** + **TypeScript** (Context API with a reducer for shared state)
-- **React Router 7** – client-side routing (`/convert`, `/chart`)
+- **React Router 7** – a home page and a page for each currency pair
 - **Recharts** – bar and area charts
 - **react-select** – currency dropdowns
-- **Floating UI** – popover positioning and dismissal
 - **react-currency-flags** – flags
 - **html-to-image** – chart PNG export
 - **Axios** – HTTP client for the [Alpha Vantage](https://www.alphavantage.co/) API (`CURRENCY_EXCHANGE_RATE`, `FX_DAILY`)

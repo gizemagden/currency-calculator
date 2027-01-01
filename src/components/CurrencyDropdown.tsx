@@ -35,6 +35,7 @@ const CurrencyDropdown = ({ value, onChange }: DropdownProps) => (
     options={currencyOptions}
     onChange={(option) => { if (option) onChange(option.value); }}
     components={{ Option: IconOption, Control }}
+    classNamePrefix="currency"
     placeholder="Select a currency..."
   />
 );

@@ -21,7 +21,9 @@ const CurrencyMatcher = () => {
         />
       </div>
       <div className="convert-matcher-arrows">
-        <Arrows onClick={swapCurrencySelections}/>
+        <button type="button" aria-label="Swap currencies" onClick={swapCurrencySelections}>
+          <Arrows aria-hidden="true" />
+        </button>
       </div>
       <div className="convert-matcher-to">
         <h5>To</h5>

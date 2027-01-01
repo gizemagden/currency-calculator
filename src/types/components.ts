@@ -21,15 +21,15 @@ export type ChartProps = ChartDataProps & {
   type: ChartKind,
 }
 
-type PopoverButtonProps = {
-  onClick: () => void,
-  ref?: Ref<HTMLButtonElement>,
+export type SegmentedControlProps<T extends string | number> = {
+  label: string,
+  options: { value: T, label: string }[],
+  value: T,
+  onChange: (value: T) => void,
 }
 
-export type TimeframeButtonProps = PopoverButtonProps & { timeframe: Timeframe };
-
-export type ChartTypeButtonProps = PopoverButtonProps & { chartType: ChartKind };
-
-export type TimeframePopoverProps = { handleChange: (value: Timeframe) => void };
-
-export type ChartTypePopoverProps = { handleChange: (value: ChartKind) => void };
+export type RateHistoryProps = {
+  rates: DailyRate[] | null,
+  timeframe: Timeframe,
+  onTimeframeChange: (value: Timeframe) => void,
+}

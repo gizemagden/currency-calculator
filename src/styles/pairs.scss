@@ -1,0 +1,58 @@
+@use "tokens" as *;
+
+.pairs {
+  padding: 32px $gutter;
+  h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    padding: 16px 20px;
+    border: 1.5px solid $border;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    &:hover {
+      border-color: $blue;
+      background: $lavender-pale;
+    }
+    &:focus-visible {
+      outline: 3px solid $blue;
+      outline-offset: 2px;
+    }
+  }
+  strong,
+  small {
+    display: block;
+  }
+  strong {
+    font-size: 18px;
+  }
+  small {
+    font-size: 14px;
+    color: $ink-quiet;
+  }
+  &-flags {
+    display: flex;
+    flex: none;
+    > * {
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px $line;
+    }
+    > * + * {
+      margin-left: -8px;
+    }
+  }
+}
